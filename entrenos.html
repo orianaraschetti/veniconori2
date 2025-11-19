@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entrenos — Vení con Ori</title>
+  <meta name="description" content="Calendario de salidas del run club: días, horarios y puntos de encuentro." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const burger = document.getElementById('vcoriBurger');
+  const nav = document.getElementById('vcoriNav');
+  const dim = document.getElementById('vcoriDim');
+
+  if(!burger || !nav || !dim) return;
+
+  function toggleMenu(){
+    const isOpen = nav.classList.toggle('is-open');
+    dim.classList.toggle('show', isOpen);
+    document.body.classList.toggle('vcori-lock', isOpen);
+    burger.classList.toggle('open', isOpen);
+    burger.textContent = isOpen ? '✖' : '☰';
+    burger.setAttribute('aria-expanded', isOpen);
+  }
+
+  burger.addEventListener('click', toggleMenu);
+  dim.addEventListener('click', toggleMenu);
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', toggleMenu));
+
+  window.addEventListener('resize', () => {
+    if(window.innerWidth > 768){
+      nav.classList.remove('is-open');
+      dim.classList.remove('show');
+      document.body.classList.remove('vcori-lock');
+      burger.classList.remove('open');
+      burger.textContent = '☰';
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+});
+</script>
+
+<body>
+<header class="vcori-header">
+  <a class="vcori-logo" href="index.html">
+    <img src="imagenes/logo.png" alt="Vení con Ori">
+  </a>
+
+  <button class="vcori-burger" id="vcoriBurger" aria-label="Abrir menú" aria-controls="vcoriNav" aria-expanded="false">☰</button>
+
+  <nav class="vcori-nav" id="vcoriNav">
+    <ul class="vcori-nav__list">
+        <li><a href="index.html" class="vcori-nav__link">Inicio</a></li>
+        <li><a href="entrenos.html" class="vcori-nav__link">Entrenos</a></li>
+        <li><a href="calendario.html" class="vcori-nav__link">Calendario</a></li>
+        <li><a href="nosotros.html" class="vcori-nav__link">Nosotros</a></li>
+        <li><a href="contacto.html" class="vcori-nav__link">Contacto</a></li>
+    </ul>
+</nav>
+
+</header>
+
+<div class="vcori-dim" id="vcoriDim"></div>
+
+
+
+
+
+
+
+
+
+  <main>
+    <!-- HERO corto -->
+  <section class="ent-hero container" id="entrenos">
+  <h1>Calendario de entrenos</h1>
+  <p>Elegí tu salida y sumate. Primera salida gratuita. Todos los niveles.</p>
+
+  <div class="ent-chips">
+    <button class="ent-chip active" data-filter="all">Todos</button>
+    <button class="ent-chip" data-filter="madero">Puerto Madero</button>
+    <button class="ent-chip" data-filter="rosedal">Rosedal</button>
+    <button class="ent-chip" data-filter="derecho">Fac. de Derecho</button>
+    <button class="ent-chip" data-filter="vilo">Vicente López</button>
+  </div>
+</section>
+
+<section class="ent-grid container">
+  <article class="ent-card" id="madero" data-place="madero">
+    <h3>Lunes — 18:00</h3>
+    <p>Puerto Madero · Puente de la Mujer</p>
+    <a class="btn btn-primary" href="https://maps.google.com/?q=Puente+de+la+Mujer+Buenos+Aires" target="_blank" rel="noopener">Ver mapa</a>
+  </article>
+
+  <article class="ent-card" id="rosedal" data-place="rosedal">
+    <h3>Miércoles — 18:00</h3>
+    <p>Rosedal · Palermo</p>
+    <a class="btn btn-primary" href="https://maps.google.com/?q=El+Rosedal+Buenos+Aires" target="_blank" rel="noopener">Ver mapa</a>
+  </article>
+
+  <article class="ent-card" id="derecho" data-place="derecho">
+    <h3>Viernes — 18:00</h3>
+    <p>Facultad de Derecho · Escalinatas</p>
+    <a class="btn btn-primary" href="https://maps.google.com/?q=Facultad+de+Derecho+UBA" target="_blank" rel="noopener">Ver mapa</a>
+  </article>
+
+  <article class="ent-card" id="vilo" data-place="vilo">
+    <h3>Domingo — 08:30</h3>
+    <p>Vicente López · Vial Costero</p>
+    <a class="btn btn-primary" href="https://maps.google.com/?q=Vial+Costero+Vicente+Lopez" target="_blank" rel="noopener">Ver mapa</a>
+  </article>
+</section>
+
+
+    <!-- GRID DE SESIONES -->
+    <section class="container sessions-grid">
+      <!-- Lunes -->
+      <article class="session-card" data-tags="pmadero">
+        <img class="session-card__img" src="imagenes/pmadero.jpg" alt="Salida en Puerto Madero" />
+        <div class="session-card__body">
+          <div class="session-card__daytime">
+            <span class="badge">Lunes · 18:00</span>
+            <h2>Puerto Madero</h2>
+          </div>
+          <p class="session-card__desc">Salida grupal ideal para empezar la semana en movimiento.</p>
+          <ul class="session-card__meta">
+            <li><strong>Distancia:</strong> 10 km — ritmo suave</li>
+            <li><strong>Nivel:</strong> Todos los niveles</li>
+            <li><strong>Punto:</strong> Dique 3 — Puente de la Mujer</li>
+          </ul>
+          <div class="session-card__cta">
+            <a class="btn btn--wide" href="contacto.html">inscribirme</a>
+            <a class="btn btn--wide btn--outline" href="https://www.google.com/maps?q=Puente+de+la+Mujer+Puerto+Madero&z=16" target="_blank" rel="noopener">ver mapa</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Miércoles -->
+      <article class="session-card" data-tags="rosedal">
+        <img class="session-card__img" src="imagenes/rosedal.jpg" alt="Salida en el Rosedal" />
+        <div class="session-card__body">
+          <div class="session-card__daytime">
+            <span class="badge">Miércoles · 18:00</span>
+            <h2>Rosedal</h2>
+          </div>
+          <p class="session-card__desc">Técnica + ritmos progresivos rodeados de verde.</p>
+          <ul class="session-card__meta">
+            <li><strong>Distancia:</strong> 6–8 km con bloques de técnica</li>
+            <li><strong>Nivel:</strong> Inicial a avanzado (por grupos)</li>
+            <li><strong>Punto:</strong> Rosedal (est. rentas)</li>
+          </ul>
+          <div class="session-card__cta">
+            <a class="btn btn--wide" href="contacto.html">inscribirme</a>
+            <a class="btn btn--wide btn--outline" href="https://www.google.com/maps?q=Rosedal+de+Palermo&z=16" target="_blank" rel="noopener">ver mapa</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Viernes -->
+      <article class="session-card" data-tags="fderecho">
+        <img class="session-card__img" src="imagenes/fderecho.jpg" alt="Salida en Facultad de Derecho" />
+        <div class="session-card__body">
+          <div class="session-card__daytime">
+            <span class="badge">Viernes · 18:00</span>
+            <h2>Facultad de Derecho</h2>
+          </div>
+          <p class="session-card__desc">Ritmo controlado para cerrar la semana con buenas sensaciones.</p>
+          <ul class="session-card__meta">
+            <li><strong>Distancia:</strong> 8–10 km</li>
+            <li><strong>Nivel:</strong> Intermedio / Avanzado</li>
+            <li><strong>Punto:</strong> Escalinatas Fac. de Derecho</li>
+          </ul>
+          <div class="session-card__cta">
+            <a class="btn btn--wide" href="contacto.html">inscribirme</a>
+            <a class="btn btn--wide btn--outline" href="https://www.google.com/maps?q=Facultad+de+Derecho+UBA+Buenos+Aires&z=16" target="_blank" rel="noopener">ver mapa</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Domingo -->
+      <article class="session-card" data-tags="vicente">
+        <img class="session-card__img" src="imagenes/vte-lopez.jpg" alt="Fondo en Vicente López" />
+        <div class="session-card__body">
+          <div class="session-card__daytime">
+            <span class="badge">Domingo · 08:30</span>
+            <h2>Vicente López</h2>
+          </div>
+          <p class="session-card__desc">Fondo grupal junto al río: charlable y disfrutable.</p>
+          <ul class="session-card__meta">
+            <li><strong>Distancia:</strong> 8–12 km</li>
+            <li><strong>Nivel:</strong> Todos los niveles</li>
+            <li><strong>Punto:</strong> Vial Costero</li>
+          </ul>
+          <div class="session-card__cta">
+            <a class="btn btn--wide" href="contacto.html">inscribirme</a>
+            <a class="btn btn--wide btn--outline" href="https://www.google.com/maps?q=Vial+Costero+Vicente+L%C3%B3pez&z=16" target="_blank" rel="noopener">ver mapa</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Puntos de encuentro (mapas embebidos) -->
+    <section class="container maps" id="puntos">
+      <h2>Puntos de encuentro</h2>
+      <div class="maps__grid">
+        <figure class="map">
+          <figcaption>Puerto Madero — Puente de la Mujer</figcaption>
+          <iframe src="https://www.google.com/maps?q=Puente+de+la+Mujer+Puerto+Madero&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </figure>
+        <figure class="map">
+          <figcaption>Rosedal — Palermo</figcaption>
+          <iframe src="https://www.google.com/maps?q=Rosedal+de+Palermo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </figure>
+        <figure class="map">
+          <figcaption>Facultad de Derecho — Escalinatas</figcaption>
+          <iframe src="https://www.google.com/maps?q=Facultad+de+Derecho+UBA+Buenos+Aires&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </figure>
+        <figure class="map">
+          <figcaption>Vicente López — Vial Costero</figcaption>
+          <iframe src="https://www.google.com/maps?q=Vial+Costero+Vicente+L%C3%B3pez&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CTA flotante mobile -->
+    <a class="floating-cta" href="contacto.html" aria-label="Inscribirme">unite al run club</a>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year"></span> Vení con Ori — Run Club</p>
+      <nav class="social">
+  <a href="https://instagram.com/veniconori" target="_blank" rel="noopener">
+    <img src="imagenes/instagram.png" alt="Instagram" class="footer__icon">
+  </a>
+</nav>
+
+      </nav>
+    </div>
+  </footer>
+
+  
+
+

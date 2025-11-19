@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vení con Ori — Run Club</title>
+  <meta name="description" content="Run club de Vení con Ori: entrenamientos grupales, comunidad y hábitos saludables." />
+  <!-- Tipografía Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const burger = document.getElementById('vcoriBurger');
+  const nav = document.getElementById('vcoriNav');
+  const dim = document.getElementById('vcoriDim');
+
+  if(!burger || !nav || !dim) return;
+
+  function toggleMenu(){
+    const isOpen = nav.classList.toggle('is-open');
+    dim.classList.toggle('show', isOpen);
+    document.body.classList.toggle('vcori-lock', isOpen);
+    burger.classList.toggle('open', isOpen);
+    burger.textContent = isOpen ? '✖' : '☰';
+    burger.setAttribute('aria-expanded', isOpen);
+  }
+
+  burger.addEventListener('click', toggleMenu);
+  dim.addEventListener('click', toggleMenu);
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', toggleMenu));
+
+  window.addEventListener('resize', () => {
+    if(window.innerWidth > 768){
+      nav.classList.remove('is-open');
+      dim.classList.remove('show');
+      document.body.classList.remove('vcori-lock');
+      burger.classList.remove('open');
+      burger.textContent = '☰';
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+});
+</script>
+
+
+
+
+
+
+
+<body>
+<header class="vcori-header">
+  <a class="vcori-logo" href="index.html">
+    <img src="imagenes/logo.png" alt="Vení con Ori">
+  </a>
+
+  <button class="vcori-burger" id="vcoriBurger" aria-label="Abrir menú" aria-controls="vcoriNav" aria-expanded="false">☰</button>
+
+  <nav class="vcori-nav" id="vcoriNav">
+    <ul class="vcori-nav__list">
+        <li><a href="index.html" class="vcori-nav__link">Inicio</a></li>
+        <li><a href="entrenos.html" class="vcori-nav__link">Entrenos</a></li>
+        <li><a href="calendario.html" class="vcori-nav__link">Calendario</a></li>
+        <li><a href="nosotros.html" class="vcori-nav__link">Nosotros</a></li>
+        <li><a href="contacto.html" class="vcori-nav__link">Contacto</a></li>
+    </ul>
+</nav>
+
+</header>
+
+<div class="vcori-dim" id="vcoriDim"></div>
+
+
+
+
+
+
+
+
+
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__content">
+        <h1>Vení con Ori — Run Club</h1>
+        <p>Entrenamientos para todos los niveles. Sumate a una comunidad que te acompaña a disfrutar correr.</p>
+        <a class="btn" href="entrenos.html">ver calendario</a>
+      </div>
+    </section>
+
+    <!-- DESTACADOS -->
+    <section class="highlights">
+      <div class="container">
+        <ul class="highlights__grid">
+          <li><strong>Lunes</strong> · Puerto Madero · 18:00</li>
+          <li><strong>Miércoles</strong> · Rosedal · 18:00</li>
+          <li><strong>Viernes</strong> · Fac. de Derecho · 18:00</li>
+          <li><strong>Domingo</strong> · Vicente López · 08:30</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="beneficios">
+      <div class="container">
+        <h2>¿Qué te llevás?</h2>
+        <div class="cards">
+          <article class="card"><h3>Plan semanal</h3><p>Agenda clara y progresión realista.</p></article>
+          <article class="card"><h3>Comunidad</h3><p>Entrená acompañado, motivación y constancia.</p></article>
+          <article class="card"><h3>Acompañamiento</h3><p>Técnica, prevención de lesiones y recuperación.</p></article>
+        </div>
+      </div>
+      <div class="grid-benefits">
+  <!-- tus tarjetas -->
+</div>
+
+    </section>
+    <section class="community container">
+  <h2 class="section-title">Comunidad en acción</h2>
+
+  <div class="community__cards">
+    <article class="ccard">
+      <h3>Post-run de finde</h3>
+      <p>Después de los fondos del domingo nos quedamos a tomar café y desayunar juntxs. Es el momento ideal para charlar, planear carreras y conocernos más.</p>
+    </article>
+    <article class="ccard">
+      <h3>Aliento en carreras</h3>
+      <p>Armamos punto de encuentro y aliento. Si corrés, te acompañamos; si no, venís a alentar. ¡Nada motiva más que ver a tu equipo en el km clave!</p>
+    </article>
+    <article class="ccard">
+      <h3>Planes y micro-retos</h3>
+      <p>Cada mes proponemos un mini-desafío: cantidad de salidas, técnica o fuerza complementaria. Pequeños hábitos, grandes resultados.</p>
+    </article>
+  </div>
+
+  <div class="stories">
+    <div class="stories__track">
+      <figure class="story"><img src="imagenes/pmadero.jpg" alt="Post-run café"><figcaption>Café de domingo</figcaption></figure>
+      <figure class="story"><img src="imagenes/rosedal.jpg" alt="Aliento en el Rosedal"><figcaption>Aliento en 10K</figcaption></figure>
+      <figure class="story"><img src="imagenes/fderecho.jpg" alt="Equipo pre carrera"><figcaption>Pre-carrera</figcaption></figure>
+      <figure class="story"><img src="imagenes/vte-lopez.jpg" alt="Fondo grupal en río"><figcaption>Fondo en río</figcaption></figure>
+    </div>
+  </div>
+  <div class="grid-gallery">
+  <!-- tus imágenes o <figure> existentes -->
+</div>
+
+</section>
+
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonios">
+      <div class="container">
+        <h2>Lo que dicen</h2>
+        <div class="quotes">
+          <blockquote>“Volví a correr sin frustrarme. La técnica cambió todo.” <cite>— Sofi</cite></blockquote>
+          <blockquote>“La constancia vino con el grupo.” <cite>— Nico</cite></blockquote>
+          <blockquote>“Bajé mi marca de 10K sin lesiones.” <cite>— Agus</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta__inner">
+        <h2>¿Listo/a para tu próxima salida?</h2>
+        <a class="btn" href="contacto.html">hablamos</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year"></span> Vení con Ori — Run Club</p>
+      <nav class="social">
+  <a href="https://instagram.com/veniconori" target="_blank" rel="noopener">
+    <img src="imagenes/instagram.png" alt="Instagram" class="footer__icon">
+  </a>
+</nav>
+
+      </nav>
+    </div>
+  </footer>
+

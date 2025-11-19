@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario — Vení con Ori</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<!-- ÚNICO SCRIPT para Calendario (reemplaza los 3 anteriores) -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // --- Menú hamburguesa ---
+  const burger = document.getElementById('vcoriBurger');
+  const nav    = document.getElementById('vcoriNav');
+  const dim    = document.getElementById('vcoriDim');
+
+  // Evita doble/bucle de listeners si ya estaban puestos
+  if (burger && !burger.dataset.bound) {
+    burger.dataset.bound = '1';
+
+    const openMenu = () => {
+      nav.classList.add('is-open');
+      dim.classList.add('show');
+      document.body.classList.add('vcori-lock');
+      burger.classList.add('open');
+      burger.textContent = '✖';
+      burger.setAttribute('aria-expanded','true');
+    };
+
+    const closeMenu = () => {
+      nav.classList.remove('is-open');
+      dim.classList.remove('show');
+      document.body.classList.remove('vcori-lock');
+      burger.classList.remove('open');
+      burger.textContent = '☰';
+      burger.setAttribute('aria-expanded','false');
+    };
+
+    const toggleMenu = () => (nav.classList.contains('is-open') ? closeMenu() : openMenu());
+
+    burger.addEventListener('click', toggleMenu, { passive: true });
+    dim.addEventListener('click', closeMenu, { passive: true });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu, { passive: true }));
+
+    // Si se agranda la pantalla, cerramos
+    window.addEventListener('resize', () => { if (window.innerWidth > 768) closeMenu(); });
+    // Si se vuelve con back/forward cache, forzamos cerrado
+    window.addEventListener('pageshow', () => { closeMenu(); });
+  }
+
+  // --- Filtros del calendario ---
+  const chips = document.querySelectorAll('.cal-chip');
+  const cards = document.querySelectorAll('.cal-card');
+
+  const setActive = (btn) => {
+    chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed','true');
+  };
+
+  const applyFilter = (key) => {
+    const k = (key || 'all').toLowerCase();
+    cards.forEach(card => {
+      const place = (card.dataset.place || '').toLowerCase();
+      const show = k === 'all' || place === k;
+      card.style.display = show ? '' : 'none';
+    });
+  };
+
+  chips.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setActive(btn);
+      applyFilter(btn.dataset.filter);
+    });
+  });
+
+  applyFilter('all');
+});
+</script>
+
+<body>
+
+<header class="vcori-header">
+  <a class="vcori-logo" href="index.html">
+    <img src="imagenes/logo.png" alt="Vení con Ori">
+  </a>
+
+  <button class="vcori-burger" id="vcoriBurger" aria-label="Abrir menú" aria-controls="vcoriNav" aria-expanded="false">☰</button>
+
+ <nav class="vcori-nav" id="vcoriNav">
+    <ul class="vcori-nav__list">
+        <li><a href="index.html" class="vcori-nav__link">Inicio</a></li>
+        <li><a href="entrenos.html" class="vcori-nav__link">Entrenos</a></li>
+        <li><a href="calendario.html" class="vcori-nav__link">Calendario</a></li>
+        <li><a href="nosotros.html" class="vcori-nav__link">Nosotros</a></li>
+        <li><a href="contacto.html" class="vcori-nav__link">Contacto</a></li>
+    </ul>
+</nav>
+
+</header>
+
+<div class="vcori-dim" id="vcoriDim"></div>
+
+
+
+<main class="container cal">
+  <!-- Banner -->
+  <section class="cal-hero">
+    <div class="cal-banner">
+      <img src="imagenes/hero.jpg" alt="Calendario Vení con Ori">
+      <div class="cal-banner-text">
+        <h1>Calendario semanal</h1>
+      </div>
+    </div>
+
+    <p class="cal-intro">
+      Acá ves el <strong>cuándo y dónde</strong> entrenamos.
+      Si buscás <em>qué</em> trabajamos (tipos de sesiones y objetivos), eso está en <a href="entrenos.html">Entrenos</a>.
+    </p>
+
+    <!-- Filtros (se mantienen) -->
+    <div class="cal-chips">
+      <button class="cal-chip active" data-filter="all">Todos</button>
+      <button class="cal-chip" data-filter="madero">Puerto Madero</button>
+      <button class="cal-chip" data-filter="rosedal">Rosedal</button>
+      <button class="cal-chip" data-filter="derecho">Fac. de Derecho</button>
+      <button class="cal-chip" data-filter="vilo">Vicente López</button>
+    </div>
+  </section>
+
+  <!-- ===== Calendario visual ===== -->
+  <section class="cal-weekgrid" aria-labelledby="cal-grid-title">
+    <h2 id="cal-grid-title" class="sr-only">Calendario semanal</h2>
+
+    <!-- Encabezado de días (fila 1) -->
+    <div class="cal-head"></div><!-- esquina vacía -->
+    <div class="cal-head c-lun">Lun</div>
+    <div class="cal-head c-mar">Mar</div>
+    <div class="cal-head c-mie">Mié</div>
+    <div class="cal-head c-jue">Jue</div>
+    <div class="cal-head c-vie">Vie</div>
+    <div class="cal-head c-sab">Sáb</div>
+    <div class="cal-head c-dom">Dom</div>
+
+    <!-- Fila 1: 07:00 -->
+    <div class="cal-time r-1">07:00</div>
+    <article class="cal-card cal-card--event r-1 c-mar"
+             data-place="rosedal" data-day="Mar" data-time="07:00">
+      <span class="cal-hour" aria-hidden="true">07:00</span>
+      <h3>Rosedal — Rodaje</h3>
+      <p class="cal-place">Lago del Rosedal</p>
+      <ul class="cal-meta">
+        <li><span class="badge">6–10 km</span></li>
+        <li><span class="badge badge-soft">Recuperación</span></li>
+      </ul>
+      <div class="cal-actions">
+        <a class="btn btn-outline" href="https://maps.google.com" target="_blank" rel="noopener">Mapa</a>
+        <a class="btn btn-primary" href="entrenos.html#rosedal">Detalle</a>
+      </div>
+    </article>
+
+    <!-- Fila 2: 08:30 -->
+    <div class="cal-time r-2">08:30</div>
+    <article class="cal-card cal-card--event r-2 c-dom"
+             data-place="vilo" data-day="Dom" data-time="08:30">
+      <span class="cal-hour" aria-hidden="true">08:30</span>
+      <h3>Vte. López — Fondo</h3>
+      <p class="cal-place">Vial Costero</p>
+      <ul class="cal-meta">
+        <li><span class="badge">12–16 km</span></li>
+        <li><span class="badge">Costero</span></li>
+      </ul>
+      <div class="cal-actions">
+        <a class="btn btn-outline" href="https://maps.google.com" target="_blank" rel="noopener">Mapa</a>
+        <a class="btn btn-primary" href="entrenos.html#vilo">Detalle</a>
+      </div>
+    </article>
+
+    <!-- Fila 3: 19:00 -->
+    <div class="cal-time r-3">19:00</div>
+    <article class="cal-card cal-card--event r-3 c-lun"
+             data-place="madero" data-day="Lun" data-time="19:00">
+      <span class="cal-hour" aria-hidden="true">19:00</span>
+      <h3>Pto. Madero — Pasadas</h3>
+      <p class="cal-place">Puente de la Mujer</p>
+      <ul class="cal-meta">
+        <li><span class="badge">6–8 × 400m</span></li>
+        <li><span class="badge">Todos los niveles</span></li>
+      </ul>
+      <div class="cal-actions">
+        <a class="btn btn-outline" href="https://maps.google.com" target="_blank" rel="noopener">Mapa</a>
+        <a class="btn btn-primary" href="entrenos.html#madero">Detalle</a>
+      </div>
+    </article>
+
+    <article class="cal-card cal-card--event r-3 c-jue"
+             data-place="derecho" data-day="Jue" data-time="19:00">
+      <span class="cal-hour" aria-hidden="true">19:00</span>
+      <h3>Derecho — Técnica + Strides</h3>
+      <p class="cal-place">Escalinatas Derecho</p>
+      <ul class="cal-meta">
+        <li><span class="badge">Drills + 6×100m</span></li>
+        <li><span class="badge">Todos los niveles</span></li>
+      </ul>
+      <div class="cal-actions">
+        <a class="btn btn-outline" href="https://maps.google.com" target="_blank" rel="noopener">Mapa</a>
+        <a class="btn btn-primary" href="entrenos.html#derecho">Detalle</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="cal-notes" aria-labelledby="cal-notes-title">
+    <h2 id="cal-notes-title">Notas</h2>
+    <ul class="notes-list">
+      <li>Primera salida gratis. Llegá 10’ antes para movilidad.</li>
+      <li>Si hay tormenta eléctrica, reprogramamos por Instagram.</li>
+      <li>Llevá hidratación.</li>
+    </ul>
+  </section>
+</main>
+
+
+
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>© <span id="year"></span> Vení con Ori — Run Club</p>
+    <a href="https://instagram.com/veniconori" target="_blank" rel="noopener" aria-label="Instagram @veniconori">
+      <img src="imagenes/instagram.png" alt="" width="24" height="24">
+    </a>
+  </div>
+</footer>
+
+
+</body>
+</html>

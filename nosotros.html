@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nosotros — Vení con Ori</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const burger = document.getElementById('vcoriBurger');
+  const nav = document.getElementById('vcoriNav');
+  const dim = document.getElementById('vcoriDim');
+
+  if(!burger || !nav || !dim) return;
+
+  function toggleMenu(){
+    const isOpen = nav.classList.toggle('is-open');
+    dim.classList.toggle('show', isOpen);
+    document.body.classList.toggle('vcori-lock', isOpen);
+    burger.classList.toggle('open', isOpen);
+    burger.textContent = isOpen ? '✖' : '☰';
+    burger.setAttribute('aria-expanded', isOpen);
+  }
+
+  burger.addEventListener('click', toggleMenu);
+  dim.addEventListener('click', toggleMenu);
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', toggleMenu));
+
+  window.addEventListener('resize', () => {
+    if(window.innerWidth > 768){
+      nav.classList.remove('is-open');
+      dim.classList.remove('show');
+      document.body.classList.remove('vcori-lock');
+      burger.classList.remove('open');
+      burger.textContent = '☰';
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+});
+</script>
+
+
+
+
+
+
+
+<body>
+<header class="vcori-header">
+  <a class="vcori-logo" href="index.html">
+    <img src="imagenes/logo.png" alt="Vení con Ori">
+  </a>
+
+  <button class="vcori-burger" id="vcoriBurger" aria-label="Abrir menú" aria-controls="vcoriNav" aria-expanded="false">☰</button>
+
+ <nav class="vcori-nav" id="vcoriNav">
+    <ul class="vcori-nav__list">
+        <li><a href="index.html" class="vcori-nav__link">Inicio</a></li>
+        <li><a href="entrenos.html" class="vcori-nav__link">Entrenos</a></li>
+        <li><a href="calendario.html" class="vcori-nav__link">Calendario</a></li>
+        <li><a href="nosotros.html" class="vcori-nav__link">Nosotros</a></li>
+        <li><a href="contacto.html" class="vcori-nav__link">Contacto</a></li>
+    </ul>
+</nav>
+
+</header>
+
+<div class="vcori-dim" id="vcoriDim"></div>
+
+
+
+
+
+
+
+<figure class="subhero">
+  <img src="imagenes/hero.jpg" alt="">
+</figure>
+<section class="video-nosotros">
+  <video controls muted playsinline>
+    <source src="video/veniconori.mp4" type="video/mp4">
+  </video>
+</section>
+
+
+  <main class="container">
+  <section class="about">
+    <div class="about__img">
+      <img src="imagenes/ori.jpg" alt="Ori corriendo">
+    </div>
+    <div class="about__text">
+      <h1>Nosotros</h1>
+      <p>
+        <strong>“Vení con Ori”</strong> es un run club para sumar salud, comunidad y disfrute.
+        Entrenamos en distintos puntos con planes adaptados a cada nivel y objetivos corribles.
+      </p>
+      <h2>Mi historia</h2>
+      <p>
+        Empecé a correr como un desafío personal, buscando sentirme mejor física y mentalmente.
+        Lo que nunca imaginé fue la comunidad increíble que iba a encontrar en el camino.
+        Correr no es solo entrenar: es compartir la pasión con otros, apoyarnos en cada kilómetro
+        y construir relaciones que se vuelven más fuertes que la competencia.
+      </p>
+      <h2>Metodología</h2>
+      <ul>
+        <li>Entradas en calor técnicas y trabajos de fuerza específicos.</li>
+        <li>Progresión semanal con foco en constancia y prevención.</li>
+        <li>Seguimiento por objetivos (5k, 10k, 21k) y chequeos periódicos.</li>
+      </ul>
+      <h2>Puntos de encuentro</h2>
+      <ul>
+        <li>Puerto Madero — Puente de la Mujer</li>
+        <li>Rosedal — Palermo</li>
+        <li>Facultad de Derecho — Escalinatas</li>
+        <li>Vicente López — Vial Costero</li>
+      </ul>
+    </div>
+  
+</section>
+
+  </section>
+</main>
+<section class="values container">
+  <h2 class="section-title">Nuestros valores</h2>
+  <div class="values__cards">
+    <article class="vcard">
+      <h3>Comunidad</h3>
+      <p>Correr juntos potencia la constancia. Nos apoyamos en cada kilómetro y celebramos los logros.</p>
+    </article>
+    <article class="vcard">
+      <h3>Disfrute</h3>
+      <p>El foco está en disfrutar el proceso: moverse mejor, respirar mejor y pasarla bien.</p>
+    </article>
+    <article class="vcard">
+      <h3>Progreso</h3>
+      <p>Planificación simple y medible. Objetivos reales para 5K, 10K y 21K sin lesiones.</p>
+    </article>
+  </div>
+</section>
+
+<section class="stats container">
+  <div class="stat">
+    <span class="stat__num">+200</span>
+    <span class="stat__label">salidas</span>
+  </div>
+  <div class="stat">
+    <span class="stat__num">+80</span>
+    <span class="stat__label">personas</span>
+  </div>
+  <div class="stat">
+    <span class="stat__num">4</span>
+    <span class="stat__label">puntos de encuentro</span>
+  </div>
+</section>
+
+<section class="gallery container">
+  <h2 class="section-title">Momentos del club</h2>
+  <div class="gallery__grid">
+    <img src="imagenes/pmadero.jpg" alt="Salida en Puerto Madero">
+    <img src="imagenes/rosedal.jpg" alt="Entreno en el Rosedal">
+    <img src="imagenes/fderecho.jpg" alt="Facultad de Derecho">
+    <img src="imagenes/vte-lopez.jpg" alt="Vicente López">
+  </div>
+</section>
+
+<section class="container join">
+  <h2>¿Te sumás a la próxima?</h2>
+  <p>Primera salida gratuita. Todos los niveles.</p>
+  <a class="btn btn--wide" href="contacto.html">quiero unirme</a>
+</section>
+
+
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year"></span> Vení con Ori — Run Club</p>
+     <nav class="social">
+  <a href="https://instagram.com/veniconori" target="_blank" rel="noopener">
+    <img src="imagenes/instagram.png" alt="Instagram" class="footer__icon">
+  </a>
+</nav>
+
+      </nav>
+    </div>
+  </footer>
+
+
+
+
+
+
+
